@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: es-learn
+
+# Elasticsearch配置
+# 对应docker-compose.yml中的elasticsearch服务配置
+elasticsearch:
+  # 主机地址（localhost对应docker-compose的端口映射 9200:9200）
+  host: localhost
+  # 端口号（对应docker-compose中ports: "9200:9200"）
+  port: 9200
+  # 用户名（docker-compose中设置了 xpack.security.enabled=false，无需认证）
+  username:
+  # 密码（docker-compose中设置了 xpack.security.enabled=false，无需认证）
+  password:
+  # 连接超时时间（秒）
+  connect-timeout: 10
+  # 套接字超时时间（秒）
+  socket-timeout: 30
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.ice.eslearn: DEBUG
+    org.elasticsearch.client: DEBUG
+    co.elastic.clients: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
